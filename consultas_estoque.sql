@@ -1,10 +1,10 @@
--- =====================================================================
+------------------------------------------------------------------------
 -- PROJETO: Inteligência de Estoque e Análise de Perdas - Recife Farma
 -- AUTOR: Ittalo Henrique da Silva
 -- OBJETIVO: Queries para auditoria de inventário e giro de estoque
--- =====================================================================
+------------------------------------------------------------------------
 
--- QUERY 1: Análise de Produtos Sem Giro (Estoque Parado)
+-- Análise de Produtos Sem Giro (Estoque Parado)
 -- Identifica itens com mais de 50 unidades paradas sem nenhuma venda recente
 SELECT 
     p.id_produto,
@@ -20,7 +20,7 @@ WHERE e.quantidade_atual > 50
 ORDER BY e.quantidade_atual DESC;
 
 
--- QUERY 2: Cálculo de Curva ABC por Faturamento
+-- Cálculo de Curva ABC por Faturamento
 -- Agrupa as vendas por categoria para entender quais produtos geram mais receita
 SELECT 
     p.categoria,
@@ -32,7 +32,7 @@ GROUP BY p.categoria
 ORDER BY faturamento_estimado DESC;
 
 
--- QUERY 3: Auditoria de Validade e Risco de Quebra Comercial
+-- Auditoria de Validade e Risco de Quebra Comercial
 -- Cruza dados de produtos com estoque alto que precisam de ações promocionais imediatas
 SELECT 
     p.nome_produto,
